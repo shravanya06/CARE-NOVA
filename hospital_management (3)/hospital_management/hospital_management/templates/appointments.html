@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Appointments - CARE NOVA</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+  <style>
+    body {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    .main-container {
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 20px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+      backdrop-filter: blur(10px);
+      margin: 2rem auto;
+      padding: 3rem;
+      max-width: 1400px;
+    }
+    .header-section {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+    .header-title {
+      color: #2c3e50;
+      font-weight: 700;
+      font-size: 2.5rem;
+      margin-bottom: 0.5rem;
+    }
+    .header-subtitle {
+      color: #7f8c8d;
+      font-size: 1.1rem;
+    }
+    .stats-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+    .stat-card {
+      background: white;
+      border-radius: 15px;
+      padding: 1.5rem;
+      text-align: center;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+      border-left: 4px solid #f39c12;
+    }
+    .stat-number {
+      font-size: 2rem;
+      font-weight: 700;
+      color: #f39c12;
+    }
+    .stat-label {
+      color: #7f8c8d;
+      font-weight: 600;
+    }
+    .table-container {
+      background: white;
+      border-radius: 15px;
+      padding: 2rem;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      overflow-x: auto;
+    }
+    .table {
+      margin-bottom: 0;
+    }
+    .table thead th {
+      background: linear-gradient(135deg, #f39c12, #e67e22);
+      color: white;
+      border: none;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      padding: 1rem;
+    }
+    .table tbody td {
+      padding: 1rem;
+      vertical-align: middle;
+      border-color: #f8f9fa;
+    }
+    .table tbody tr:hover {
+      background-color: #f8f9fa;
+      transform: scale(1.01);
+      transition: all 0.3s ease;
+    }
+    .btn-delete {
+      background: linear-gradient(135deg, #e74c3c, #c0392b);
+      border: none;
+      border-radius: 20px;
+      padding: 8px 20px;
+      font-weight: 600;
+      color: white;
+      transition: all 0.3s ease;
+    }
+    .btn-delete:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(231, 76, 60, 0.3);
+      color: white;
+    }
+    .btn-back {
+      background: linear-gradient(135deg, #95a5a6, #7f8c8d);
+      border: none;
+      border-radius: 25px;
+      padding: 10px 30px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      transition: all 0.3s ease;
+      color: white;
+    }
+    .btn-back:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 15px rgba(149, 165, 166, 0.3);
+      color: white;
+    }
+    .btn-add {
+      background: linear-gradient(135deg, #f39c12, #e67e22);
+      border: none;
+      border-radius: 25px;
+      padding: 12px 30px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      transition: all 0.3s ease;
+      color: white;
+    }
+    .btn-add:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px rgba(243, 156, 18, 0.3);
+      color: white;
+    }
+    .empty-state {
+      text-align: center;
+      padding: 3rem;
+      color: #7f8c8d;
+    }
+    .empty-state i {
+      font-size: 4rem;
+      margin-bottom: 1rem;
+      color: #bdc3c7;
+    }
+    .status-badge {
+      padding: 4px 12px;
+      border-radius: 15px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+    .status-scheduled {
+      background: linear-gradient(135deg, #3498db, #2980b9);
+      color: white;
+    }
+    .status-pending {
+      background: linear-gradient(135deg, #f39c12, #e67e22);
+      color: white;
+    }
+    .status-completed {
+      background: linear-gradient(135deg, #27ae60, #229954);
+      color: white;
+    }
+    .status-cancelled {
+      background: linear-gradient(135deg, #e74c3c, #c0392b);
+      color: white;
+    }
+    .appointment-card {
+      background: white;
+      border-radius: 15px;
+      padding: 1.5rem;
+      margin-bottom: 1rem;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+      border-left: 4px solid #f39c12;
+      transition: all 0.3s ease;
+    }
+    .appointment-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+    }
+  </style>
+</head>
+<body>
+  <div class="container-fluid">
+    <div class="main-container">
+      <div class="header-section">
+        <h1 class="header-title">
+          <i class="bi bi-calendar-check-fill" style="color: #f39c12;"></i> Appointments Management
+        </h1>
+        <p class="header-subtitle">View and manage all scheduled appointments</p>
+      </div>
+
+      <div class="stats-cards">
+        <div class="stat-card">
+          <div class="stat-number">{{ appointments|length }}</div>
+          <div class="stat-label">Total Appointments</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">{{ appointments|selectattr('4', 'equalto', 'Scheduled')|list|length }}</div>
+          <div class="stat-label">Scheduled</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">{{ appointments|selectattr('4', 'equalto', 'Completed')|list|length }}</div>
+          <div class="stat-label">Completed</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">{{ appointments|selectattr('4', 'equalto', 'Pending')|list|length }}</div>
+          <div class="stat-label">Pending</div>
+        </div>
+      </div>
+
+      <div class="table-container">
+        {% if appointments %}
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h3 class="mb-0">Appointment Records</h3>
+          <a href="/book_appointment" class="btn btn-add">
+            <i class="bi bi-plus-circle"></i> Book New Appointment
+          </a>
+        </div>
+        
+        <div class="table-responsive">
+          <table class="table table-hover">
+            <thead>
+              <tr>
+                <th><i class="bi bi-hash"></i> ID</th>
+                <th><i class="bi bi-person"></i> Patient</th>
+                <th><i class="bi bi-person-badge"></i> Doctor</th>
+                <th><i class="bi bi-calendar"></i> Date</th>
+                <th><i class="bi bi-clock"></i> Status</th>
+                <th><i class="bi bi-gear"></i> Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for a in appointments %}
+              <tr>
+                <td><span class="badge bg-primary">{{ a[0] }}</span></td>
+                <td>
+                  <div class="d-flex align-items-center">
+                    <i class="bi bi-person-circle me-2" style="color: #e74c3c;"></i>
+                    <strong>{{ a[1] }}</strong>
+                  </div>
+                </td>
+                <td>
+                  <div class="d-flex align-items-center">
+                    <i class="bi bi-person-badge me-2" style="color: #3498db;"></i>
+                    <strong>Dr. {{ a[2] }}</strong>
+                  </div>
+                </td>
+                <td>
+                  <i class="bi bi-calendar me-1"></i>{{ a[3] }}
+                </td>
+                <td>
+                  <span class="status-badge 
+                    {% if a[4] == 'Scheduled' %}status-scheduled
+                    {% elif a[4] == 'Pending' %}status-pending
+                    {% elif a[4] == 'Completed' %}status-completed
+                    {% elif a[4] == 'Cancelled' %}status-cancelled
+                    {% else %}status-pending{% endif %}">
+                    {{ a[4] }}
+                  </span>
+                </td>
+                <td>
+                  <a href="/delete_appointment/{{ a[0] }}" class="btn btn-delete btn-sm" 
+                     onclick="return confirm('Are you sure you want to delete this appointment?')">
+                    <i class="bi bi-trash"></i> Delete
+                  </a>
+                </td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+        {% else %}
+        <div class="empty-state">
+          <i class="bi bi-calendar-x"></i>
+          <h3>No Appointments Found</h3>
+          <p>Start by booking your first appointment.</p>
+          <a href="/book_appointment" class="btn btn-add">
+            <i class="bi bi-plus-circle"></i> Book First Appointment
+          </a>
+        </div>
+        {% endif %}
+
+        <div class="text-center mt-4">
+          <a href="/" class="btn btn-back">
+            <i class="bi bi-arrow-left"></i> Back to Home
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

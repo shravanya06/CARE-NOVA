@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CARE NOVA</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+  <style>
+    body {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    .main-container {
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 20px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+      backdrop-filter: blur(10px);
+      margin: 2rem auto;
+      padding: 3rem;
+      max-width: 1200px;
+    }
+    .header-section {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+    .header-title {
+      color: #2c3e50;
+      font-weight: 700;
+      font-size: 3rem;
+      margin-bottom: 1rem;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+    }
+    .header-subtitle {
+      color: #7f8c8d;
+      font-size: 1.2rem;
+      margin-bottom: 2rem;
+    }
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+    .feature-card {
+      background: white;
+      border-radius: 15px;
+      padding: 2rem;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      transition: all 0.3s ease;
+      border: 2px solid transparent;
+    }
+    .feature-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+      border-color: #3498db;
+    }
+    .feature-icon {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+      display: block;
+    }
+    .feature-title {
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: #2c3e50;
+      margin-bottom: 1rem;
+    }
+    .feature-description {
+      color: #7f8c8d;
+      margin-bottom: 1.5rem;
+      line-height: 1.6;
+    }
+    .btn-feature {
+      padding: 12px 30px;
+      border-radius: 25px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      transition: all 0.3s ease;
+      border: none;
+      width: 100%;
+    }
+    .btn-feature:hover {
+      transform: scale(1.05);
+    }
+    .stats-section {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      border-radius: 15px;
+      padding: 2rem;
+      margin: 2rem 0;
+      text-align: center;
+    }
+    .stats-title {
+      font-size: 1.5rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+    .footer {
+      text-align: center;
+      margin-top: 3rem;
+      color: #7f8c8d;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container-fluid">
+    <div class="main-container">
+      <div class="header-section">
+        <h1 class="header-title">
+          <i class="bi bi-hospital"></i> CARE NOVA
+        </h1>
+        <p class="header-subtitle">Streamline your healthcare operations with our comprehensive management solution</p>
+      </div>
+
+      <div class="stats-section">
+        <h3 class="stats-title">Quick Stats</h3>
+        <div class="row text-center">
+          <div class="col-md-3">
+            <i class="bi bi-people-fill" style="font-size: 2rem;"></i>
+            <div>Patients</div>
+          </div>
+          <div class="col-md-3">
+            <i class="bi bi-person-badge-fill" style="font-size: 2rem;"></i>
+            <div>Doctors</div>
+          </div>
+          <div class="col-md-3">
+            <i class="bi bi-calendar-check-fill" style="font-size: 2rem;"></i>
+            <div>Appointments</div>
+          </div>
+          <div class="col-md-3">
+            <i class="bi bi-graph-up" style="font-size: 2rem;"></i>
+            <div>Analytics</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="feature-grid">
+        <div class="feature-card">
+          <i class="bi bi-person-plus-fill feature-icon" style="color: #e74c3c;"></i>
+          <h3 class="feature-title">Patient Management</h3>
+          <p class="feature-description">Add new patients, manage their information, and track their medical history efficiently.</p>
+          <div class="d-grid gap-2">
+            <a href="/add_patient" class="btn btn-feature" style="background: linear-gradient(135deg, #e74c3c, #c0392b); color: white;">
+              <i class="bi bi-plus-circle"></i> Add Patient
+            </a>
+            <a href="/patients" class="btn btn-feature" style="background: linear-gradient(135deg, #27ae60, #229954); color: white;">
+              <i class="bi bi-list-ul"></i> View Patients
+            </a>
+          </div>
+        </div>
+
+        <div class="feature-card">
+          <i class="bi bi-person-badge-fill feature-icon" style="color: #3498db;"></i>
+          <h3 class="feature-title">Doctor Management</h3>
+          <p class="feature-description">Manage doctor profiles, specializations, and contact information in one centralized system.</p>
+          <div class="d-grid gap-2">
+            <a href="/add_doctor" class="btn btn-feature" style="background: linear-gradient(135deg, #3498db, #2980b9); color: white;">
+              <i class="bi bi-plus-circle"></i> Add Doctor
+            </a>
+            <a href="/doctors" class="btn btn-feature" style="background: linear-gradient(135deg, #9b59b6, #8e44ad); color: white;">
+              <i class="bi bi-list-ul"></i> View Doctors
+            </a>
+          </div>
+        </div>
+
+        <div class="feature-card">
+          <i class="bi bi-calendar-check-fill feature-icon" style="color: #f39c12;"></i>
+          <h3 class="feature-title">Appointment System</h3>
+          <p class="feature-description">Schedule appointments, manage bookings, and track appointment status with ease.</p>
+          <div class="d-grid gap-2">
+            <a href="/book_appointment" class="btn btn-feature" style="background: linear-gradient(135deg, #f39c12, #e67e22); color: white;">
+              <i class="bi bi-calendar-plus"></i> Book Appointment
+            </a>
+            <a href="/appointments" class="btn btn-feature" style="background: linear-gradient(135deg, #34495e, #2c3e50); color: white;">
+              <i class="bi bi-list-ul"></i> View Appointments
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer">
+        <p>&copy; 2025 CARE NOVA. Built with ❤️ for better healthcare.</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

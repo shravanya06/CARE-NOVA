@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Add Patient - CARE NOVA</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+  <style>
+    body {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    .main-container {
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 20px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+      backdrop-filter: blur(10px);
+      margin: 2rem auto;
+      padding: 3rem;
+      max-width: 800px;
+    }
+    .header-section {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+    .header-title {
+      color: #2c3e50;
+      font-weight: 700;
+      font-size: 2.5rem;
+      margin-bottom: 0.5rem;
+    }
+    .header-subtitle {
+      color: #7f8c8d;
+      font-size: 1.1rem;
+    }
+    .form-container {
+      background: white;
+      border-radius: 15px;
+      padding: 2rem;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    }
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+    .form-label {
+      font-weight: 600;
+      color: #2c3e50;
+      margin-bottom: 0.5rem;
+    }
+    .form-control {
+      border: 2px solid #e9ecef;
+      border-radius: 10px;
+      padding: 12px 15px;
+      font-size: 1rem;
+      transition: all 0.3s ease;
+    }
+    .form-control:focus {
+      border-color: #3498db;
+      box-shadow: 0 0 0 0.2rem rgba(52, 152, 219, 0.25);
+    }
+    .btn-save {
+      background: linear-gradient(135deg, #e74c3c, #c0392b);
+      border: none;
+      border-radius: 25px;
+      padding: 12px 40px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      transition: all 0.3s ease;
+    }
+    .btn-save:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px rgba(231, 76, 60, 0.3);
+    }
+    .btn-back {
+      background: linear-gradient(135deg, #95a5a6, #7f8c8d);
+      border: none;
+      border-radius: 25px;
+      padding: 10px 30px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      transition: all 0.3s ease;
+    }
+    .btn-back:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 15px rgba(149, 165, 166, 0.3);
+    }
+    .icon-input {
+      position: relative;
+    }
+    .icon-input i {
+      position: absolute;
+      left: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #7f8c8d;
+    }
+    .icon-input .form-control {
+      padding-left: 45px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container-fluid">
+    <div class="main-container">
+      <div class="header-section">
+        <h1 class="header-title">
+          <i class="bi bi-person-plus-fill" style="color: #e74c3c;"></i> Add New Patient
+        </h1>
+        <p class="header-subtitle">Register a new patient in the system</p>
+      </div>
+
+      <div class="form-container">
+        <form method="POST">
+          <div class="row">
+            <div class="col-md-6">
+              <div class="form-group">
+                <label class="form-label">
+                  <i class="bi bi-person"></i> Full Name
+                </label>
+                <div class="icon-input">
+                  <i class="bi bi-person"></i>
+                  <input type="text" class="form-control" name="name" placeholder="Enter patient's full name" required>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="form-group">
+                <label class="form-label">
+                  <i class="bi bi-calendar"></i> Age
+                </label>
+                <div class="icon-input">
+                  <i class="bi bi-calendar"></i>
+                  <input type="number" class="form-control" name="age" placeholder="Enter age" min="0" max="150" required>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="col-md-6">
+              <div class="form-group">
+                <label class="form-label">
+                  <i class="bi bi-gender-ambiguous"></i> Gender
+                </label>
+                <select class="form-control" name="gender" required>
+                  <option value="">Select Gender</option>
+                  <option value="Male">Male</option>
+                  <option value="Female">Female</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="form-group">
+                <label class="form-label">
+                  <i class="bi bi-telephone"></i> Contact Number
+                </label>
+                <div class="icon-input">
+                  <i class="bi bi-telephone"></i>
+                  <input type="tel" class="form-control" name="contact" placeholder="Enter contact number" required>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">
+              <i class="bi bi-heart-pulse"></i> Medical Condition/Disease
+            </label>
+            <div class="icon-input">
+              <i class="bi bi-heart-pulse"></i>
+              <input type="text" class="form-control" name="disease" placeholder="Enter medical condition or disease" required>
+            </div>
+          </div>
+
+          <div class="text-center mt-4">
+            <button type="submit" class="btn btn-save text-white me-3">
+              <i class="bi bi-check-circle"></i> Save Patient
+            </button>
+            <a href="/" class="btn btn-back text-white">
+              <i class="bi bi-arrow-left"></i> Back to Home
+            </a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
